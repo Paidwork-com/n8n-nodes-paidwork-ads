@@ -1,0 +1,20 @@
+{
+	"node": "n8n-nodes-paidwork-ads.paidworkAdsTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Marketing & Content"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/Paidwork-com/n8n-nodes-paidwork-ads?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/Paidwork-com/n8n-nodes-paidwork-ads?tab=readme-ov-file"
+			}
+		]
+	}
+}

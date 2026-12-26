@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-paidwork-ads",
+  "version": "1.0.0",
+  "description": "n8n nodes for Paidwork Ads: ask real people, follow campaign results and send conversions from your CRM",
+  "license": "MIT",
+  "homepage": "https://ads.paidwork.com/developers",
+  "keywords": [
+    "n8n-community-node-package",
+    "paidwork",
+    "advertising",
+    "user-acquisition",
+    "human-in-the-loop",
+    "conversion-tracking"
+  ],
+  "author": {
+    "name": "Paidwork",
+    "email": "ads@paidwork.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Paidwork-com/n8n-nodes-paidwork-ads.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "node --test test/",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/PaidworkAdsApi.credentials.js",
+      "dist/credentials/PaidworkAdsTrackingApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/PaidworkAds/PaidworkAds.node.js",
+      "dist/nodes/PaidworkAdsTrigger/PaidworkAdsTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.4",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
