@@ -1,0 +1,37 @@
+name: In a real n8n
+
+# Installs the packed package in the official n8n image and runs a workflow that needs no account.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm pack --ignore-scripts
+      - name: Run the workflow in n8n
+        run: |
+          mkdir -p data && cp *.tgz data/package.tgz && cp smoke/*.json data/
+          cat > data/run.sh <<'S'
+          set -e
+          mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm init -y > /dev/null && npm install --omit=peer --legacy-peer-deps /data/package.tgz >&2
+          n8n import:credentials --input=/data/credentials.json >&2
+          n8n import:workflow --input=/data/workflow.json >&2
+          n8n execute --id=pwSmoke --rawOutput > /data/out.txt || { cat /data/out.txt >&2; exit 1; }
+          S
+          chmod -R 777 data
+          docker run --rm -v "$PWD/data:/data" -e N8N_ENCRYPTION_KEY=test --entrypoint sh docker.n8n.io/n8nio/n8n:latest /data/run.sh
+          node smoke/check.js < data/out.txt || { cat data/out.txt; exit 1; }

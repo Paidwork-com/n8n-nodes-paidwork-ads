@@ -1,0 +1,131 @@
+[
+	{
+		"id": "pwSmoke",
+		"name": "Smoke test",
+		"active": false,
+		"nodes": [
+			{
+				"id": "start",
+				"name": "Start",
+				"type": "n8n-nodes-base.manualTrigger",
+				"typeVersion": 1,
+				"position": [
+					0,
+					0
+				],
+				"parameters": {}
+			},
+			{
+				"id": "no-click",
+				"name": "No click",
+				"type": "n8n-nodes-paidwork-ads.paidworkAds",
+				"typeVersion": 1,
+				"position": [
+					200,
+					0
+				],
+				"parameters": {
+					"resource": "conversion",
+					"operation": "send",
+					"clickId": "",
+					"event": "purchase",
+					"eventId": "deal-1"
+				},
+				"credentials": {
+					"paidworkAdsTrackingApi": {
+						"id": "pwTracking",
+						"name": "Paidwork Ads tracking (unknown address)"
+					}
+				},
+				"onError": "continueRegularOutput"
+			},
+			{
+				"id": "unknown-address",
+				"name": "Unknown address",
+				"type": "n8n-nodes-paidwork-ads.paidworkAds",
+				"typeVersion": 1,
+				"position": [
+					400,
+					0
+				],
+				"parameters": {
+					"resource": "conversion",
+					"operation": "send",
+					"clickId": "test",
+					"event": "purchase",
+					"eventId": "deal-2",
+					"additionalFields": {
+						"value": "49.99",
+						"currency": "EUR"
+					}
+				},
+				"credentials": {
+					"paidworkAdsTrackingApi": {
+						"id": "pwTracking",
+						"name": "Paidwork Ads tracking (unknown address)"
+					}
+				},
+				"onError": "continueRegularOutput"
+			},
+			{
+				"id": "wrong-key",
+				"name": "Wrong key",
+				"type": "n8n-nodes-paidwork-ads.paidworkAds",
+				"typeVersion": 1,
+				"position": [
+					600,
+					0
+				],
+				"parameters": {
+					"resource": "campaign",
+					"operation": "getAll",
+					"returnAll": false,
+					"limit": 5
+				},
+				"credentials": {
+					"paidworkAdsApi": {
+						"id": "pwApi",
+						"name": "Paidwork Ads (wrong key)"
+					}
+				},
+				"onError": "continueRegularOutput"
+			}
+		],
+		"connections": {
+			"Start": {
+				"main": [
+					[
+						{
+							"node": "No click",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			},
+			"No click": {
+				"main": [
+					[
+						{
+							"node": "Unknown address",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			},
+			"Unknown address": {
+				"main": [
+					[
+						{
+							"node": "Wrong key",
+							"type": "main",
+							"index": 0
+						}
+					]
+				]
+			}
+		},
+		"settings": {}
+	}
+]
