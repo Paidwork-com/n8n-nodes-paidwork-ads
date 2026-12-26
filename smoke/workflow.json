@@ -27,7 +27,7 @@
 				"parameters": {
 					"resource": "conversion",
 					"operation": "send",
-					"clickId": "",
+					"clickId": "={{ $json.pw_click }}",
 					"event": "purchase",
 					"eventId": "deal-1"
 				},
