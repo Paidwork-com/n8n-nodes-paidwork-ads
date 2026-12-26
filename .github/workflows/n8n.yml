@@ -13,8 +13,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 'lts/*'
           cache: 'npm'
@@ -28,6 +28,10 @@ jobs:
           cat > data/run.sh <<'S'
           set -e
           mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm init -y > /dev/null && npm install --omit=peer --legacy-peer-deps /data/package.tgz >&2
+          # The first start creates the encryption key that the import needs.
+          n8n start > /data/start.txt 2>&1 & pid=$!
+          for i in $(seq 1 60); do grep -q 'Editor is now accessible' /data/start.txt && break; sleep 1; done
+          kill $pid; wait $pid || true
           n8n import:credentials --input=/data/credentials.json >&2
           n8n import:workflow --input=/data/workflow.json >&2
           n8n execute --id=pwSmoke --rawOutput > /data/out.txt || { cat /data/out.txt >&2; exit 1; }
