@@ -266,6 +266,15 @@ export class PaidworkAds implements INodeType {
 						default: '',
 						description: 'Text shown under the question. Do not include personal data.',
 					},
+					{
+						displayName: 'Picture URL',
+						name: 'imageUrl',
+						type: 'string',
+						default: '',
+						placeholder: 'e.g. https://example.com/photo.jpg',
+						description:
+							'Picture shown above the question: a public address of a JPG, PNG, WebP or GIF up to 10 MB. It is copied and checked before people see it.',
+					},
 				],
 			},
 			{
@@ -295,7 +304,7 @@ export class PaidworkAds implements INodeType {
 				if (resource === 'conversion') {
 					results = [await sendConversion.call(this, i)];
 				} else if (resource === 'question' && operation === 'ask') {
-					const { context } = this.getNodeParameter('additionalFields', i, {}) as IDataObject;
+					const { context, imageUrl } = this.getNodeParameter('additionalFields', i, {}) as IDataObject;
 					const runIndex = this.getWorkflowDataProxy(i).$runIndex as number;
 					const data = await apiRequest.call(this, 'POST', '/ask', {
 						body: {
@@ -304,6 +313,7 @@ export class PaidworkAds implements INodeType {
 							people: this.getNodeParameter('people', i) as number,
 							reward_usd: (this.getNodeParameter('reward', i) as number).toFixed(2),
 							...(context ? { context } : {}),
+							...(imageUrl ? { image_url: String(imageUrl).trim() } : {}),
 						},
 						// Retry On Fail repeats the same request, so it does not create a second paid question.
 						idempotencyKey: `n8n-${this.getExecutionId()}-${this.getNode().id}-${runIndex}-${i}`.slice(0, 80),

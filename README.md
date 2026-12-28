@@ -18,7 +18,7 @@ More in the [n8n guide](https://docs.n8n.io/integrations/community-nodes/install
 |---|---|
 | Campaign | Get, Get Many, Pause, Resume |
 | Conversion | Send: tell Paidwork Ads that a person from your campaign did something, for example became a customer |
-| Question | Ask 1 to 20 people one question, Get Answer (votes and consensus) |
+| Question | Ask 1 to 20 people one question, with a picture if you like, Get Answer (votes and consensus) |
 
 **Asking a question costs money.** Accepted answers are paid from your prepaid balance, at the price you set. People
 need minutes to hours, so read the answer later: with a Wait node, or in another workflow. The node can be used as a tool by an AI agent;

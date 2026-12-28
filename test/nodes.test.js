@@ -65,6 +65,10 @@ test('question: a retry carries the same key, empty answers are dropped', async 
 	await run(c);
 	assert.deepEqual(c.calls[0].body, { question: 'Which one?', options: ['A', 'B'], people: 3, reward_usd: '0.10' });
 	assert.match(c.calls[0].headers['Idempotency-Key'], /^[A-Za-z0-9_\-:.]{1,80}$/);
+	const d = context({ ...p, additionalFields: { context: 'x', imageUrl: ' https://example.com/a.jpg ' } }, () => ({ ask: { id: 'q2' } }));
+	await run(d);
+	assert.equal(d.calls[0].body.image_url, 'https://example.com/a.jpg');
+	assert.equal(d.calls[0].body.context, 'x');
 	assert.equal(c.calls[0].headers['Idempotency-Key'], c.calls[1].headers['Idempotency-Key']);
 });
 

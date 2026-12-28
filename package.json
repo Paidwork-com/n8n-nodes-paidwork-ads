@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-paidwork-ads",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "n8n nodes for Paidwork Ads: ask real people, follow campaign results and send conversions from your CRM",
   "license": "MIT",
   "homepage": "https://ads.paidwork.com/developers",
